@@ -14,6 +14,12 @@ module EhbrsRubyUtils
           end
         end
 
+        # @return [String]
+        def warsaw_installer_help
+          "#{WARSAW_INSTALLER_ENVVAR}: caminho ou URL do pacote .deb do Warsaw (obrigatório para " \
+            'construir a imagem).'
+        end
+
         protected
 
         # @return [void]
