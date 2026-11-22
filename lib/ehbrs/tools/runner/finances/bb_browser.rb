@@ -22,6 +22,11 @@ module Ehbrs
                     default: DEFAULT_CONTAINER_NAME
           end
 
+          # @return [String]
+          def help_extra_text
+            help_list_section('Environment variables', [docker_image.warsaw_installer_help])
+          end
+
           def run
             setup_docker_command
             infov 'Container name', parsed.container_name
