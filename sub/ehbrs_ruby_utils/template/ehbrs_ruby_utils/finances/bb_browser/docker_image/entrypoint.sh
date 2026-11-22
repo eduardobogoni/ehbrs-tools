@@ -10,6 +10,7 @@ readonly PROFILE_DIR="$BROWSER_HOME/.mozilla/firefox/bb"
 readonly VNC_PASSWORD_FILE="$BROWSER_HOME/.vnc/passwd"
 readonly VNC_PORT=5900
 readonly WARSAW_CORE='/usr/local/bin/warsaw/core'
+readonly WARSAW_SERVICE_FILE='/tmp/wiservice'
 
 apply_host_ids() {
   groupmod -g "$USER_GID" "$BROWSER_USER"
@@ -40,7 +41,7 @@ main() {
 
 remove_stale_locks() {
   rm -f "/tmp/.X${DISPLAY#:}-lock" "/tmp/.X11-unix/X${DISPLAY#:}" "$PROFILE_DIR/lock" \
-    "$PROFILE_DIR/.parentlock"
+    "$PROFILE_DIR/.parentlock" /tmp/wiservice* /tmp/wiuser*
 }
 
 run_browser() {
@@ -63,6 +64,7 @@ start_vnc() {
 
 start_warsaw() {
   "$WARSAW_CORE"
+  wait_for_warsaw_service
   as_user "$WARSAW_CORE"
 }
 
@@ -73,6 +75,16 @@ wait_for_display() {
     sleep 0.2
   done
   echo 'X server did not start' >&2
+  return 1
+}
+
+wait_for_warsaw_service() {
+  local attempt
+  for attempt in $(seq 50); do
+    [ -s "$WARSAW_SERVICE_FILE" ] && return 0
+    sleep 0.2
+  done
+  echo 'Warsaw service did not start' >&2
   return 1
 }
 

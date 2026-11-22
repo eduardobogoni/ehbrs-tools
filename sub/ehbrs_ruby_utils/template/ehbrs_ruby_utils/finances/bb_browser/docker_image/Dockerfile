@@ -1,8 +1,6 @@
 FROM debian:trixie-slim
 
 ARG DEBIAN_MIRROR=http://ftp.br.debian.org
-ARG WARSAW_URL=https://guardiao.itau.com.br/warsaw/warsaw_ubuntu.run
-ARG WARSAW_SHA256=7b7e27961ccfb5ed9fb9d5eef00a44db81a6a0e778f96886464ffcacc28b9144
 
 ENV DEBIAN_FRONTEND=noninteractive \
   LANG=C.UTF-8 \
@@ -15,13 +13,11 @@ RUN sed -i "s#http://deb.debian.org#$DEBIAN_MIRROR#" /etc/apt/sources.list.d/deb
   && apt-get update \
   && apt-get install -y --no-install-recommends \
     ca-certificates \
-    curl \
     dbus-x11 \
     firefox-esr \
     firefox-esr-l10n-pt-br \
     fonts-dejavu \
     fonts-liberation \
-    libarchive-tools \
     libdbus-1-3 \
     novnc \
     openbox \
@@ -33,14 +29,13 @@ RUN sed -i "s#http://deb.debian.org#$DEBIAN_MIRROR#" /etc/apt/sources.list.d/deb
     zenity \
   && rm -rf /var/lib/apt/lists/*
 
-RUN curl -fsSLo /tmp/warsaw.run "$WARSAW_URL" \
-  && echo "$WARSAW_SHA256  /tmp/warsaw.run" | sha256sum -c - \
-  && bsdtar -xf /tmp/warsaw.run -C /tmp --strip-components 1 'warsaw_setup/warsaw_*_amd64.deb' \
-  && printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d \
+COPY warsaw.deb /tmp/warsaw.deb
+
+RUN printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d \
   && chmod +x /usr/sbin/policy-rc.d \
   && touch /tmp/EULA \
   && apt-get update \
-  && apt-get install -y --no-install-recommends /tmp/warsaw_*_amd64.deb \
+  && apt-get install -y --no-install-recommends /tmp/warsaw.deb \
   && { pkill -f -x /usr/local/bin/warsaw/core || :; } \
   && rm -rf /tmp/warsaw* /usr/sbin/policy-rc.d /var/lib/apt/lists/*
 
