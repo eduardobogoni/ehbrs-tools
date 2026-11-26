@@ -2,12 +2,12 @@ PATH
   remote: .
   specs:
     ehbrs-tools (0.48.0)
-      avm-tools (~> 0.164, >= 0.164.1)
+      avm-tools (~> 0.165)
       eac_cli (~> 0.47, >= 0.47.3)
       eac_fs (~> 0.20, >= 0.20.3)
       eac_ruby_base0 (~> 0.22)
       eac_ruby_base1 (~> 0.1, >= 0.1.2)
-      ehbrs_ruby_utils (~> 0.53)
+      ehbrs_ruby_utils (~> 0.54)
       filesize (~> 0.2)
       os (~> 1.1, >= 1.1.4)
       telegram-bot-ruby (~> 0.23)
