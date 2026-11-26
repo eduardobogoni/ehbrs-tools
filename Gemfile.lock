@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    ehbrs-tools (0.48.0)
+    ehbrs-tools (0.48.1)
       avm-tools (~> 0.165)
       eac_cli (~> 0.47, >= 0.47.3)
       eac_fs (~> 0.20, >= 0.20.3)
