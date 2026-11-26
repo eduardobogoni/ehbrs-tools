@@ -15,7 +15,7 @@ PATH
 PATH
   remote: sub/ehbrs_ruby_utils
   specs:
-    ehbrs_ruby_utils (0.53.0)
+    ehbrs_ruby_utils (0.54.0)
       aranha (~> 0.20, >= 0.20.1)
       aranha-parsers (~> 0.29)
       aranha-selenium (~> 0.17)
